@@ -1,38 +1,41 @@
-/* Palette: #D8A47F #EF8354 #EE4B6A #DF3B57 #0F7173 (flat colors only) */
 :root {
+  /* Palette */
   --red: #b3001b;
   --charcoal: #262626;
   --blue: #255c99;
   --sky: #7ea3cc;
   --sand: #ccad8f;
 
-  /* Roles: components only use these, so a new palette only changes this file. */
-  --fg: var(--teal);
-  --primary: var(--crimson);
-  --primary-hover: var(--teal);
-  --secondary: var(--teal);
-  --highlight: var(--orange);
+  /* General */
+  --fg: var(--charcoal);
+  --primary: var(--blue);
+  --primary-hover: var(--charcoal);
+  --secondary: var(--red);
+  --highlight: var(--sky);
   --surface: #fff;
   --surface-alt: #fff;
-  --key-border: var(--tan);
-  --chip-bg: var(--teal);
+  --key-border: var(--sand);
+  --chip-bg: var(--charcoal);
+  --page-bg: linear-gradient(160deg, #f7f7f7 0%, #e9e9e9 55%, #d9d9d9 100%) fixed;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --header-bg: var(--teal);
+  /* Header */
+  --header-bg: var(--charcoal);
   --header-fg: #fff;
-  --header-muted: #fff;
-  --header-highlight: #fff;
+  --header-highlight: var(--sky);
 
+  /* Table */
   --board: #fff;
-  --board-edge: var(--teal);
-  --grid-line: var(--tan);
-  --cell-active: var(--crimson);
+  --board-edge: var(--charcoal);
+  --grid-line: var(--sky);
+  --cell-active: #000;
   --arrow: #fff;
 
+  /* Terminal */
   --terminal-bg: #000;
   --terminal-fg: #fff;
-  --ok: var(--tan);
-  --warn: var(--pink);
+  --ok: var(--sky);
+  --warn: var(--sand);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -42,5 +45,5 @@ body {
   min-height: 100vh;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--fg);
-  background: var(--tan);
+  background: var(--page-bg);
 }
