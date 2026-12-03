@@ -1,10 +1,10 @@
 /* Palette: #D8A47F #EF8354 #EE4B6A #DF3B57 #0F7173 (flat colors only) */
 :root {
-  --tan: #d8a47f;
-  --orange: #ef8354;
-  --pink: #ee4b6a;
-  --crimson: #df3b57;
-  --teal: #0f7173;
+  --red: #b3001b;
+  --charcoal: #262626;
+  --blue: #255c99;
+  --sky: #7ea3cc;
+  --sand: #ccad8f;
 
   /* Roles: components only use these, so a new palette only changes this file. */
   --fg: var(--teal);
