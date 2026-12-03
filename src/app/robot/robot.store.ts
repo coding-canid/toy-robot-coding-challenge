@@ -9,7 +9,6 @@ export interface LogEntry {
   ok: boolean;
 }
 
-/** Holds the robot's state and command log as signals. */
 @Injectable({ providedIn: 'root' })
 export class RobotStore {
   readonly size = TABLE_SIZE;
@@ -21,12 +20,11 @@ export class RobotStore {
   readonly robot = this._robot.asReadonly();
   readonly log = this._log.asReadonly();
 
-  /** Runs one or more commands, separated by newlines or semicolons. */
+  // Commands can be separated by newlines or semicolons.
   run(text: string): void {
     this.runAll(text.split(/[\n;]/));
   }
 
-  /** Runs every command found in the text of a CSV file. */
   runCsv(text: string, fileName = 'file'): void {
     const commands = parseCsvCommands(text);
     if (!commands.length) {
@@ -37,7 +35,12 @@ export class RobotStore {
     this.runAll(commands);
   }
 
-  runAll(commands: string[]): void {
+  reset(): void {
+    this._robot.set(null);
+    this._log.set([]);
+  }
+
+  private runAll(commands: string[]): void {
     for (const input of commands.map((c) => c.trim()).filter(Boolean)) {
       const cmd = parseCommand(input);
       if ('error' in cmd) {
@@ -48,11 +51,6 @@ export class RobotStore {
       this._robot.set(outcome.robot);
       this.addLog(input, outcome.message, outcome.ok);
     }
-  }
-
-  reset(): void {
-    this._robot.set(null);
-    this._log.set([]);
   }
 
   private addLog(input: string, message: string, ok: boolean): void {

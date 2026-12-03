@@ -11,12 +11,11 @@ export class ConsoleComponent {
 
   private readonly logEl = viewChild<ElementRef<HTMLElement>>('logEl');
 
-  /** Previously entered commands, for Up/Down arrow recall. */
   private history: string[] = [];
   private historyIndex = 0;
 
   constructor() {
-    // Keep the newest log entry in view.
+    // Scroll the log to the newest entry.
     effect(() => {
       this.store.log();
       const el = this.logEl()?.nativeElement;
@@ -33,11 +32,10 @@ export class ConsoleComponent {
     field.value = '';
   }
 
-  /** Change handler for the file input. */
   onFileSelected(event: Event): Promise<void> {
     const field = event.target as HTMLInputElement;
     const file = field.files?.[0];
-    field.value = ''; // allow re-uploading the same file
+    field.value = ''; // so picking the same file again still fires (change)
     return file ? this.loadFile(file) : Promise.resolve();
   }
 

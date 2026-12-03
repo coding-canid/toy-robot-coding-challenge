@@ -12,27 +12,27 @@ export class TableComponent {
   readonly robot = input<Robot | null>(null);
   readonly size = input(5);
 
-  /** Column indices left to right: 0..size-1 */
   readonly columns = computed(() => Array.from({ length: this.size() }, (_, i) => i));
-  /** Row indices top to bottom: size-1..0, so (0,0) sits in the lower-left corner. */
+  // Rows render top to bottom, so reverse them to put (0,0) in the lower-left corner.
   readonly rows = computed(() => this.columns().slice().reverse());
 
-  /** Cumulative rotation so the robot always turns the short way (e.g. LEFT -> UP is +90, not -270). */
+  // Kept as a running total so the CSS transition always turns the short way
+  // (LEFT -> UP animates +90deg instead of -270deg).
   readonly rotation = signal(0);
 
   constructor() {
     effect(() => {
       const robot = this.robot();
       if (!robot) return;
-      const target = ANGLE[robot.facing];
       this.rotation.update((current) => {
-        const delta = ((target - current) % 360 + 540) % 360 - 180;
+        let delta = (ANGLE[robot.facing] - current) % 360;
+        if (delta > 180) delta -= 360;
+        if (delta < -180) delta += 360;
         return current + delta;
       });
     });
   }
 
-  /** Percent offsets used to position the robot over its cell. */
   cellPercent(index: number): string {
     return `${(index * 100) / this.size()}%`;
   }
