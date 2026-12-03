@@ -1,0 +1,55 @@
+.table-wrap {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  grid-template-rows: 1fr 1.5rem;
+  gap: 0.25rem;
+  width: min(100%, 440px);
+}
+
+.y-axis,
+.x-axis {
+  display: grid;
+  color: var(--fg);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.y-axis { grid-template-rows: repeat(var(--size), 1fr); align-items: center; justify-items: end; padding-right: 0.25rem; }
+.x-axis { grid-template-columns: repeat(var(--size), 1fr); justify-items: center; align-items: start; }
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--size), 1fr);
+  grid-template-rows: repeat(var(--size), 1fr);
+  gap: 1px;
+  aspect-ratio: 1;
+  background: var(--grid-line);
+  border: 4px solid var(--board-edge);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cell {
+  background: var(--board);
+  transition: background-color 200ms;
+}
+.cell.active { background: var(--cell-active); }
+
+.robot {
+  position: absolute;
+  width: calc(100% / var(--size));
+  height: calc(100% / var(--size));
+  display: grid;
+  place-items: center;
+  transition: left 300ms ease, bottom 300ms ease;
+  pointer-events: none;
+}
+
+.robot svg {
+  width: 70%;
+  height: 70%;
+  transition: transform 300ms ease;
+  overflow: visible;
+}
+
+.arrow { fill: var(--arrow); }

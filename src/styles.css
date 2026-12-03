@@ -1,0 +1,46 @@
+/* Palette: #D8A47F #EF8354 #EE4B6A #DF3B57 #0F7173 (flat colors only) */
+:root {
+  --tan: #d8a47f;
+  --orange: #ef8354;
+  --pink: #ee4b6a;
+  --crimson: #df3b57;
+  --teal: #0f7173;
+
+  /* Roles: components only use these, so a new palette only changes this file. */
+  --fg: var(--teal);
+  --primary: var(--crimson);
+  --primary-hover: var(--teal);
+  --secondary: var(--teal);
+  --highlight: var(--orange);
+  --surface: #fff;
+  --surface-alt: #fff;
+  --key-border: var(--tan);
+  --chip-bg: var(--teal);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --header-bg: var(--teal);
+  --header-fg: #fff;
+  --header-muted: #fff;
+  --header-highlight: #fff;
+
+  --board: #fff;
+  --board-edge: var(--teal);
+  --grid-line: var(--tan);
+  --cell-active: var(--crimson);
+  --arrow: #fff;
+
+  --terminal-bg: #000;
+  --terminal-fg: #fff;
+  --ok: var(--tan);
+  --warn: var(--pink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--tan);
+}

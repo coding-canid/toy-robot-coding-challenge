@@ -1,0 +1,41 @@
+<div class="table-wrap" [style.--size]="size()">
+  <!-- Y axis labels (top to bottom: 4..0) -->
+  <div class="y-axis">
+    @for (y of rows(); track y) {
+      <span>{{ y }}</span>
+    }
+  </div>
+
+  <div
+    class="board"
+    role="grid"
+    [attr.aria-label]="size() + ' by ' + size() + ' table'"
+  >
+    @for (y of rows(); track y) {
+      @for (x of columns(); track x) {
+        <div class="cell" role="gridcell" [class.active]="isRobotCell(x, y)" [attr.title]="'(' + x + ', ' + y + ')'"></div>
+      }
+    }
+
+    @if (robot(); as r) {
+      <div
+        class="robot"
+        [style.left]="cellPercent(r.x)"
+        [style.bottom]="cellPercent(r.y)"
+        [attr.aria-label]="'Robot at ' + r.x + ', ' + r.y + ' facing ' + r.facing"
+      >
+        <svg viewBox="0 0 64 64" [style.transform]="'rotate(' + rotation() + 'deg)'" aria-hidden="true">
+          <path class="arrow" d="M32 6 L56 34 H41 V58 H23 V34 H8 Z" />
+        </svg>
+      </div>
+    }
+  </div>
+
+  <div></div>
+  <!-- X axis labels (left to right: 0..4) -->
+  <div class="x-axis">
+    @for (x of columns(); track x) {
+      <span>{{ x }}</span>
+    }
+  </div>
+</div>

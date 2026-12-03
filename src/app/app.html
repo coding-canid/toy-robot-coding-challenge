@@ -1,0 +1,17 @@
+<main class="app">
+  <header>
+    <h1>Toy Robot</h1>
+    <p class="status">
+      @if (store.robot(); as r) {
+        At <strong>({{ r.x }}, {{ r.y }})</strong> facing <strong>{{ r.facing }}</strong>
+      } @else {
+        The robot is off the table. Use <code>PLACE X,Y</code> to put it on.
+      }
+    </p>
+  </header>
+
+  <div class="layout">
+    <div class="panel"><app-table [robot]="store.robot()" [size]="store.size" /></div>
+    <div class="panel"><app-console /></div>
+  </div>
+</main>

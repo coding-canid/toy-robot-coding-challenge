@@ -1,0 +1,58 @@
+<section class="console">
+  <div class="terminal">
+    <div class="log" #logEl aria-live="polite">
+      @for (entry of store.log(); track entry.id) {
+        <div class="entry" [class.ignored]="!entry.ok">
+          <span class="input">&gt; {{ entry.input }}</span>
+          <span class="message">{{ entry.message }}</span>
+        </div>
+      } @empty {
+        <p class="empty">No commands yet. Try <code>PLACE 0,0,UP</code>.</p>
+      }
+    </div>
+  </div>
+
+  <form class="prompt" (submit)="$event.preventDefault(); submit(cmd)">
+    <div class="command-line">
+      <span class="caret" aria-hidden="true">&gt;</span>
+      <input
+        #cmd
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+        placeholder="Type a command and press Enter"
+        aria-label="Robot command"
+        (keydown.arrowup)="recall($event, cmd, -1)"
+        (keydown.arrowdown)="recall($event, cmd, 1)"
+      />
+    </div>
+    <button type="submit" class="run">Run</button>
+  </form>
+
+  <div class="key">
+    <h2>Commands</h2>
+    <dl>
+      <dt><code>PLACE X,Y,F</code></dt>
+      <dd>Put the robot on the table. <code>F</code> is optional and defaults to <code>UP</code>.</dd>
+
+      <dt class="chips"><code>UP</code><code>DOWN</code><code>LEFT</code><code>RIGHT</code></dt>
+      <dd>Face that direction.</dd>
+
+      <dt><code>MOVE</code></dt>
+      <dd>Move one square forward.</dd>
+
+      <dt><code>REPORT</code></dt>
+      <dd>Log the current position.</dd>
+    </dl>
+    <p class="tips">Separate commands with <kbd>;</kbd> &middot; <kbd>&uarr;</kbd> <kbd>&darr;</kbd> for history</p>
+  </div>
+
+  <div class="actions">
+    <label class="upload">
+      Upload CSV
+      <input type="file" accept=".csv,text/csv" (change)="onFileSelected($event)" data-testid="csv-input" />
+    </label>
+    <button type="button" class="link" (click)="store.reset(); cmd.focus()">Reset</button>
+  </div>
+</section>
